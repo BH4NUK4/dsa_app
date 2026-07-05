@@ -1,3 +1,5 @@
+import 'package:dsa_app/features/algorithms/al_menu.dart';
+import 'package:dsa_app/features/data_structures/ds_menu.dart';
 import 'package:dsa_app/features/home/home.dart';
 import 'package:flutter/material.dart';
 
@@ -14,7 +16,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Flutter Demo',
       theme: ThemeData(),
-      home: const Home(),
+      home: const AlMenu(), // Set DsMenu as the home screen
     );
   }
 }

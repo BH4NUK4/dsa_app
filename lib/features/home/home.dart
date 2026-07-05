@@ -1,34 +1,7 @@
 // ignore_for_file: avoid_print
 
+import 'package:dsa_app/core/custom_widgets/my_appbar.dart';
 import 'package:flutter/material.dart';
-
-void main() {
-  runApp(const MyApp());
-}
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'DSA Showcaser',
-      debugShowCheckedModeBanner: false,
-      // 1. Centralized Theme Setup
-      theme: ThemeData(
-        brightness: Brightness.dark,
-        primaryColor: Colors.deepPurpleAccent,
-        fontFamily: 'Roboto', // You can change this later
-        appBarTheme: const AppBarTheme(
-          backgroundColor:
-              Colors.transparent, // Makes app bar blend with background
-          elevation: 0,
-        ),
-      ),
-      home: const Home(),
-    );
-  }
-}
 
 class Home extends StatelessWidget {
   const Home({super.key});
@@ -50,18 +23,7 @@ class Home extends StatelessWidget {
       ),
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        appBar: AppBar(
-          title: const Text(
-            'DSA-SHOWCASER',
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              letterSpacing: 2,
-              color: Color.fromARGB(255, 186, 237, 179),
-            ),
-          ),
-          centerTitle: true,
-          backgroundColor: Colors.black.withValues(alpha: 1.0),
-        ),
+        appBar: CustomAppBar(),
         body: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 10.0),
           child: Column(
@@ -82,7 +44,7 @@ class Home extends StatelessWidget {
               const Text(
                 "Let's explore the world of Data Structures and Algorithms with interactive examples.",
                 style: TextStyle(
-                  fontSize: 18,
+                  fontSize: 20,
                   color: Color.fromARGB(255, 120, 162, 178),
                 ),
               ),
