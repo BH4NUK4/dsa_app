@@ -1,5 +1,6 @@
 // ignore_for_file: avoid_print
 
+import 'package:dsa_app/core/Theme/navigation.dart';
 import 'package:dsa_app/core/custom_widgets/my_appbar.dart';
 import 'package:dsa_app/features/algorithms/al_menu.dart';
 import 'package:dsa_app/features/data_structures/ds_menu.dart';
@@ -56,10 +57,7 @@ class Home extends StatelessWidget {
                 children: [
                   InkWell(
                     onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => const DsMenu()),
-                      );
+                      AppNavigator.push(context, const DsMenu());
                     },
                     child: Container(
                       width: 180,
@@ -98,10 +96,7 @@ class Home extends StatelessWidget {
                   const SizedBox(width: 20),
                   InkWell(
                     onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => const AlMenu()),
-                      );
+                      AppNavigator.push(context, const AlMenu());
                     },
                     child: Container(
                       width: 180,

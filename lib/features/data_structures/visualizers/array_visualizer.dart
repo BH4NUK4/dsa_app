@@ -145,22 +145,10 @@ class _ArrayVisualizerState extends State<ArrayVisualizer> {
           const SizedBox(height: 4),
           // The actual block
           AnimatedContainer(
-            duration: const Duration(milliseconds: 300),
+            duration: const Duration(milliseconds: 800),
             width: 70,
             height: 70,
-            decoration: BoxDecoration(
-              color: const Color.fromARGB(
-                255,
-                119,
-                192,
-                208,
-              ).withValues(alpha: 0.3),
-              border: Border.all(
-                color: const Color.fromARGB(255, 119, 169, 181),
-                width: 1.5,
-              ),
-              borderRadius: BorderRadius.circular(8),
-            ),
+            decoration: AppTheme.dsVisualContainerDecoration,
             child: Center(
               child: Text(
                 value,

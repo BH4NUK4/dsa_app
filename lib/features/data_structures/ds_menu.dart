@@ -1,6 +1,7 @@
 // ignore_for_file: unused_import, avoid_print
 
 import 'package:dsa_app/core/Theme/app_theme.dart';
+import 'package:dsa_app/core/Theme/navigation.dart';
 import 'package:dsa_app/core/custom_widgets/bread_scrumbar.dart';
 import 'package:dsa_app/core/custom_widgets/my_appbar.dart';
 import 'package:dsa_app/features/data_structures/queue.dart';
@@ -73,10 +74,7 @@ class DsMenu extends StatelessWidget {
         Widget? destinationPage = _dsRoutes[title];
 
         if (destinationPage != null) {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => destinationPage),
-          );
+          AppNavigator.push(context, destinationPage);
         } else {
           ScaffoldMessenger.of(
             context,

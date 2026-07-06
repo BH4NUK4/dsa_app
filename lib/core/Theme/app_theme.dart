@@ -13,16 +13,11 @@ class AppTheme {
     ),
   );
 
+  // Text Styles for Data Structures Screens
   static const TextStyle dsTopicStyle = TextStyle(
     fontSize: 28,
     fontWeight: FontWeight.w600,
-    color: Color.fromARGB(255, 107, 206, 94),
-  );
-
-  static const TextStyle dsTextStyleBold = TextStyle(
-    fontSize: 24,
-    fontWeight: FontWeight.bold,
-    color: Color.fromARGB(255, 191, 198, 190),
+    color: Color.fromARGB(255, 121, 166, 195),
   );
 
   static const TextStyle dsTextStyle = TextStyle(
@@ -32,6 +27,13 @@ class AppTheme {
     letterSpacing: 0.7,
   );
 
+  static final Decoration dsVisualContainerDecoration = BoxDecoration(
+    color: const Color.fromARGB(255, 119, 192, 208).withValues(alpha: 0.3),
+    border: Border.all(color: Color.fromARGB(255, 119, 169, 181), width: 1.5),
+    borderRadius: BorderRadius.circular(8),
+  );
+
+  //content page
   static const Color visualBorderColor = Color.fromARGB(126, 255, 255, 255);
   static const Color visualTextColor = Color.fromARGB(190, 255, 255, 255);
 

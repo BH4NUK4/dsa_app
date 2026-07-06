@@ -1,5 +1,6 @@
 // ignore_for_file: avoid_print
 
+import 'package:dsa_app/core/Theme/navigation.dart';
 import 'package:dsa_app/core/custom_widgets/bread_scrumbar.dart';
 import 'package:dsa_app/core/custom_widgets/my_appbar.dart';
 import 'package:dsa_app/features/algorithms/bubble_sort.dart';
@@ -76,10 +77,7 @@ class AlMenu extends StatelessWidget {
       onTap: () {
         Widget? route = _dsRoutes[title];
         if (route != null) {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => route),
-          );
+          AppNavigator.push(context, route);
         } else {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text('No route defined for $title')),
