@@ -1,44 +1,38 @@
-// ignore_for_file: avoid_print
+// ignore_for_file: unused_import, avoid_print
 
+import 'package:dsa_app/core/Theme/app_theme.dart';
+import 'package:dsa_app/core/custom_widgets/bread_scrumbar.dart';
 import 'package:dsa_app/core/custom_widgets/my_appbar.dart';
+import 'package:dsa_app/features/data_structures/queue.dart';
+import 'package:dsa_app/features/data_structures/stack.dart';
+import 'package:dsa_app/features/data_structures/array.dart';
 import 'package:flutter/material.dart';
 
 class DsMenu extends StatelessWidget {
   const DsMenu({super.key});
 
-  final List<String> dsTopics = const [
-    'Array',
-    'Stack',
-    'Queue',
-    'Lists',
-    'Hash Map',
-    'Linked List',
-    'Tree',
-    'Heap',
-  ];
+  final Map<String, Widget> _dsRoutes = const {
+    'Array': ArrayScreen(),
+    //'Stack': StackScreen(),
+    //'Queue': QueueScreen(),
+  };
+
+  List<String> get dsTopics => _dsRoutes.keys.toList();
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage('assets/images/back.png'),
-          fit:
-              BoxFit.cover, // Changed to cover so it fills the screen perfectly
-          colorFilter: ColorFilter.mode(
-            Color.fromARGB(140, 0, 0, 0),
-            BlendMode.darken,
-          ),
-        ),
-      ),
+      decoration: AppTheme.backgroundImage,
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        appBar: CustomAppBar(), // Reusing the same AppBar for consistency
+        appBar: const CustomAppBar(), // Reusing the same AppBar for consistency
         body: Padding(
           padding: const EdgeInsets.all(20.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              const SizedBox(height: 10),
+              const BreadcrumbBar(paths: ['Home', 'Data Structures']),
               const SizedBox(height: 30),
               const Text(
                 "Data Structures :",
@@ -64,6 +58,7 @@ class DsMenu extends StatelessWidget {
                   },
                 ),
               ),
+              const SizedBox(height: 30),
             ],
           ),
         ),
@@ -75,11 +70,18 @@ class DsMenu extends StatelessWidget {
   Widget _buildGridCard(BuildContext context, String title) {
     return InkWell(
       onTap: () {
-        print("Navigating to $title...");
-        // Example routing logic for when you build the Array screen:
-        // if (title == 'Array') {
-        //   Navigator.push(context, MaterialPageRoute(builder: (context) => const ArrayScreen()));
-        // }
+        Widget? destinationPage = _dsRoutes[title];
+
+        if (destinationPage != null) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => destinationPage),
+          );
+        } else {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text('No page found for $title')));
+        }
       },
       borderRadius: BorderRadius.circular(16),
       child: Container(

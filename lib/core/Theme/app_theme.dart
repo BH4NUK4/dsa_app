@@ -1,0 +1,47 @@
+import 'package:flutter/material.dart';
+
+class AppTheme {
+  //background
+  static const Decoration backgroundImage = BoxDecoration(
+    image: DecorationImage(
+      image: AssetImage('assets/images/back.png'),
+      fit: BoxFit.cover, // Changed to cover so it fills the screen perfectly
+      colorFilter: ColorFilter.mode(
+        Color.fromARGB(140, 0, 0, 0),
+        BlendMode.dstOut,
+      ),
+    ),
+  );
+
+  static const TextStyle dsTopicStyle = TextStyle(
+    fontSize: 28,
+    fontWeight: FontWeight.w600,
+    color: Color.fromARGB(255, 107, 206, 94),
+  );
+
+  static const TextStyle dsTextStyleBold = TextStyle(
+    fontSize: 24,
+    fontWeight: FontWeight.bold,
+    color: Color.fromARGB(255, 191, 198, 190),
+  );
+
+  static const TextStyle dsTextStyle = TextStyle(
+    fontSize: 22,
+    fontWeight: FontWeight.normal,
+    color: Color.fromARGB(202, 255, 255, 255),
+    letterSpacing: 0.7,
+  );
+
+  static const Color visualBorderColor = Color.fromARGB(126, 255, 255, 255);
+  static const Color visualTextColor = Color.fromARGB(190, 255, 255, 255);
+
+  static const Color visualBorderColorActive = Color.fromARGB(
+    255,
+    107,
+    206,
+    94,
+  );
+  static final Color visualButton1 = const Color.fromARGB(255, 65, 122, 58);
+  static const Color visualButton2 = Color.fromARGB(255, 178, 97, 97);
+  static const Color visualButton3 = Color.fromARGB(255, 77, 123, 152);
+}

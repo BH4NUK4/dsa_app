@@ -1,26 +1,17 @@
 // ignore_for_file: avoid_print
 
+import 'package:dsa_app/core/custom_widgets/bread_scrumbar.dart';
 import 'package:dsa_app/core/custom_widgets/my_appbar.dart';
+import 'package:dsa_app/features/algorithms/bubble_sort.dart';
 import 'package:flutter/material.dart';
 
 class AlMenu extends StatelessWidget {
   const AlMenu({super.key});
 
-  final List<String> dsTopics = const [
-    'Bubble Sort',
-    'Selection Sort',
-    'Insertion Sort',
-    'Merge Sort',
-    'Quick Sort',
-    'Heap Sort',
-    'Linear Search',
-    'Binary Search',
-    'Recursion',
-    'Breadth First Search (BFS)',
-    'Depth First Search (DFS)',
-    'Shortest Path Algorithms',
-    'Dijkstra\'s Algorithm',
-  ];
+  final Map<String, Widget> _dsRoutes = const {
+    'Bubble Sort': BubbleSortScreen(),
+  };
+  List<String> get dsTopics => _dsRoutes.keys.toList();
 
   @override
   Widget build(BuildContext context) {
@@ -38,12 +29,14 @@ class AlMenu extends StatelessWidget {
       ),
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        appBar: CustomAppBar(), // Reusing the same AppBar for consistency
+        appBar: const CustomAppBar(), // Reusing the same AppBar for consistency
         body: Padding(
           padding: const EdgeInsets.all(20.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              const SizedBox(height: 10),
+              const BreadcrumbBar(paths: ['Home', 'Algorithms']),
               const SizedBox(height: 30),
               const Text(
                 "Algorithms :",
@@ -69,6 +62,7 @@ class AlMenu extends StatelessWidget {
                   },
                 ),
               ),
+              const SizedBox(height: 30),
             ],
           ),
         ),
@@ -80,11 +74,17 @@ class AlMenu extends StatelessWidget {
   Widget _buildGridCard(BuildContext context, String title) {
     return InkWell(
       onTap: () {
-        print("Navigating to $title...");
-        // Example routing logic for when you build the Array screen:
-        // if (title == 'Array') {
-        //   Navigator.push(context, MaterialPageRoute(builder: (context) => const ArrayScreen()));
-        // }
+        Widget? route = _dsRoutes[title];
+        if (route != null) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => route),
+          );
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('No route defined for $title')),
+          );
+        }
       },
       borderRadius: BorderRadius.circular(16),
       child: Container(

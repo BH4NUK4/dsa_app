@@ -6,9 +6,11 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
+      automaticallyImplyLeading: false,
       title: const Text(
         'DSA-SHOWCASER',
         style: TextStyle(
+          fontSize: 24,
           fontWeight: FontWeight.bold,
           letterSpacing: 2,
           color: Color.fromARGB(255, 186, 237, 179),

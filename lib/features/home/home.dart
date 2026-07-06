@@ -1,6 +1,8 @@
 // ignore_for_file: avoid_print
 
 import 'package:dsa_app/core/custom_widgets/my_appbar.dart';
+import 'package:dsa_app/features/algorithms/al_menu.dart';
+import 'package:dsa_app/features/data_structures/ds_menu.dart';
 import 'package:flutter/material.dart';
 
 class Home extends StatelessWidget {
@@ -54,7 +56,10 @@ class Home extends StatelessWidget {
                 children: [
                   InkWell(
                     onTap: () {
-                      print("Navigating to Data Structures...");
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => const DsMenu()),
+                      );
                     },
                     child: Container(
                       width: 180,
@@ -93,7 +98,10 @@ class Home extends StatelessWidget {
                   const SizedBox(width: 20),
                   InkWell(
                     onTap: () {
-                      print("Navigating to Algorithms...");
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => const AlMenu()),
+                      );
                     },
                     child: Container(
                       width: 180,
