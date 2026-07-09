@@ -14,7 +14,7 @@ class DsMenu extends StatelessWidget {
 
   final Map<String, Widget> _dsRoutes = const {
     'Array': ArrayScreen(),
-    //'Stack': StackScreen(),
+    'Stack': StackScreen(),
     //'Queue': QueueScreen(),
   };
 

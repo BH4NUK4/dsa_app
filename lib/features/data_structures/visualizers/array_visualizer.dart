@@ -92,15 +92,7 @@ class _ArrayVisualizerState extends State<ArrayVisualizer> {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: const Color.fromARGB(255, 37, 49, 36).withValues(alpha: 0.2),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: AppTheme.visualBorderColor,
-          width: 1.5,
-          style: BorderStyle.solid,
-        ),
-      ),
+      decoration: AppTheme.visualContainer,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -146,9 +138,9 @@ class _ArrayVisualizerState extends State<ArrayVisualizer> {
           // The actual block
           AnimatedContainer(
             duration: const Duration(milliseconds: 800),
-            width: 70,
-            height: 70,
-            decoration: AppTheme.dsVisualContainerDecoration,
+            width: 60,
+            height: 60,
+            decoration: AppTheme.dsVisualContainerBlockDecoration,
             child: Center(
               child: Text(
                 value,
